@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>手写 GPT-2 · 网页版</title><link rel="stylesheet" href="learn.css"></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="glass"><strong>手写 GPT-2</strong><nav id="steps" aria-label="学习进度"></nav><span role="button" tabindex="0" title="学习记录与进度备份" id="pct" aria-label="总进度">0%</span><button id="theme" role="switch" aria-label="蓝色配色" title="切换薄荷色和蓝色"><i></i></button><button id="storyb">推演</button><button id="paper">论文</button><button id="book">知识册<b id="count">0</b></button><button id="freeb" hidden>自由模式</button><button id="export">导出代码</button><button id="about">帮助</button><button id="history" title="学习记录与进度备份">学习记录</button></header>
+<main>
+<aside id="left" class="glass"><div id="dia"></div><div id="pop" hidden></div></aside>
+<section id="mid">
+  <div id="codep" class="glass"><div class="bar1"><div id="modes" class="seg" role="group" aria-label="练习方式"><button data-m="copy">跟写</button><button data-m="blank">填空</button><button data-m="recall">默写</button><button data-m="adv" title="只给任务，不给代码">进阶</button><button data-m="hard" title="在自己的编辑器里写">硬核</button></div><span class="sp"></span><label class="sw"><input id="notes" type="checkbox" checked><i></i>行间讲解</label><button id="clear">重写</button><button id="fill">看答案</button></div>
+  <div id="code"></div></div>
+  <div id="guide"><div id="gt" aria-live="polite"><small id="gs"></small><span id="gm"></span></div><button id="act2">Tab 补一个词</button><button id="act">开始</button></div>
+  <div id="bottom" class="glass"><div id="tabs" role="tablist"><button data-t="out" role="tab" aria-selected="true">运行结果 · 网页模拟</button><button data-t="rays" role="tab" aria-selected="false">数据透视<span id="rayn"></span></button><span class="sp"></span><small id="state"></small></div><div id="body"><div id="out" tabindex="0"></div><div id="rays" hidden></div><div id="ask" hidden><input id="say" type="text" placeholder="用英文说一句，按回车发送" autocomplete="off"><button id="sendb">发送</button></div></div></div>
+</section>
+<article id="right" class="glass"><div id="stages" class="seg" role="tablist" aria-label="这一步的四个阶段"></div><div id="lesson"></div></article>
+</main><div id="toast" role="status"></div>
+<div id="gem" role="dialog" aria-label="名词解释" hidden></div>
+<div id="tour" hidden><i id="hole"></i><div id="tip" role="dialog" aria-label="使用引导"><small></small><h1></h1><p></p><div><button id="tskip">跳过</button><button id="tnext" class="pri">下一条</button></div></div></div>
+<dialog id="bookd" aria-label="知识册"><div class="bk"><div class="bl"><div class="bh"><strong>知识册</strong><input id="bq" type="text" placeholder="搜索学过的内容"><div id="bf" class="seg" role="group"><button data-f="all" aria-pressed="true">全部</button><button data-f="tf" aria-pressed="false">Transformer</button><button data-f="py" aria-pressed="false">Python</button><button data-f="gem" aria-pressed="false">名词</button></div></div><div id="blist"></div></div><div id="bdet"></div><button id="bclose" class="x" aria-label="关闭">×</button></div></dialog>
+<dialog id="paperd" aria-label="论文导读">
+  <div class="pp">
+    <nav id="plist" aria-label="论文目录"></nav>
+    <div id="src" data-mode="both">
+      <div class="srch">
+        <button id="tocBtn" aria-controls="plist">目录</button>
+        <div id="srct" class="seg" role="group" aria-label="对照内容"><button data-s="both" aria-pressed="true">中英对照</button><button data-s="zh" aria-pressed="false">我的译本</button><button data-s="en" aria-pressed="false">英文原文</button></div>
+        <span class="sp"></span>
+        <button id="allFigs">插图</button><button id="allRefs">参考文献</button><a id="pdfLink" href="paper-v7/1706.03762v7.pdf" target="_blank" rel="noopener">原版 PDF ↗</a><button hidden id="pickb"></button>
+      </div>
+      <div class="paperBody">
+        <article id="pg" aria-label="同步阅读区" tabindex="0"></article>
+        <div id="pdfFrame" hidden><div id="wmsg" role="status" hidden></div></div>
+      </div>
+    </div>
+    <button id="pclose" class="x" aria-label="关闭论文">×</button>
+  </div>
+</dialog>
+<dialog id="figureDialog" aria-labelledby="figLabel">
+  <div class="paperBar"><strong id="figLabel"></strong><span class="sp"></span><button id="figPrev">上一图</button><button id="zoomFig">原始尺寸</button><button id="figNext">下一图</button><form method="dialog"><button class="x" aria-label="关闭插图">×</button></form></div>
+  <div id="figArea" tabindex="0"><div id="figSheet"><img id="largeFig" alt=""></div></div><div id="figCaption" lang="en"></div>
+</dialog>
+<dialog id="bibDialog" aria-label="参考文献"><div class="paperBar"><strong>参考文献</strong><form method="dialog"><button class="x" aria-label="关闭文献">×</button></form></div><ol id="biblist" lang="en" tabindex="0"></ol></dialog>
+<dialog id="deepd" aria-label="精讲"><div id="dpb"></div><button id="dclose" class="x" aria-label="关闭精讲">×</button></dialog>
+<dialog id="storyd" aria-label="推演"><div class="sg"><form id="sform"><strong>推演 · 模拟</strong><input id="sin" type="text" maxlength="60" placeholder="用英文输入一句话" autocomplete="off" aria-label="你想说的话"><button class="pri">开始推演</button></form><nav id="srail" aria-label="推演的各个阶段"></nav><div id="sintro"><h1>看一句话怎样变成回答</h1><p>输入一句英文，比如 hello。你会看到它被切成 token、变成数字、穿过 12 层，最后一个词一个词地写出回答。</p><p>分词使用内置词表。模型数值和回答是随机示例，不加载模型。</p></div><div id="stg" hidden><h1 id="st1"></h1><p id="sd"></p><div id="sl"></div><div id="sv"></div></div><div id="sbar" hidden><p id="sy" aria-live="polite"></p><button id="sagain" hidden>重新抽一次</button><button id="sprev" aria-label="上一格">上一格</button><button id="splay" class="pri">播放</button><button id="snext" aria-label="下一格">下一格</button></div></div><button id="sclose" class="x" aria-label="关闭推演">×</button></dialog>
+<dialog id="hardd" aria-label="硬核模式"><div class="hd2"><h1>硬核模式</h1><p>离开这个软件，在你自己的编辑器里，从空白的 gpt2.py 开始写出整个 GPT-2。</p><p>网页版可下载任务书。创建 Python 项目、加载权重和自动检查需要桌面版。</p><button id="hmake" class="pri">创建项目文件夹</button><div id="hinfo" hidden></div></div><button id="hclose" class="x" aria-label="关闭硬核模式">×</button></dialog>
+<dialog id="aboutd" aria-labelledby="helpTitle"><div class="ab"><button id="aclose" class="x" aria-label="关闭">×</button><h1 id="helpTitle">帮助</h1><p>每一步都是四个阶段：看懂、写代码、运行、答题。不知道该做什么时，看代码框下方的向导。</p><p><button id="again" class="pri">再看一遍使用引导</button></p><p>按键：Tab 补一个词。Enter 换行。F5 运行。F11 全屏。</p><label class="sw feedback"><span><strong>过关音效</strong><small id="soundHint">每一步首次跑通代码、首次答对时轻响。</small></span><input id="sound" type="checkbox" role="switch" aria-label="过关音效" aria-describedby="soundHint" checked><i aria-hidden="true"></i></label><h2>关于</h2><p>网页版保留写代码与答题流程，按参考写法核对，不执行 Python。推演、对话和模型输出是随机演示，不加载权重。草稿和进度保存在当前浏览器，可通过“学习记录”备份。</p><p>论文精读由课程作者撰写。“我的译本”收录《Attention Is All You Need》（Vaswani 等，2017）的非官方中文译文，可离线阅读。英文原文、插图、参考文献和原版 PDF 均保存在本机。中英对照模式下，精读与两种正文按主题同步滚动。原版 PDF 在新标签页打开。</p><p>课程顺序与“猫吃鱼”例子参考 NamiGPT，作者 纳米AI（github.com/aa1143/NamiGPT，代码 MIT，文章 CC BY-NC 4.0）。本软件的讲解文字为另外撰写。</p><button id="reset">清空学习进度</button></div></dialog>
+<nav id="compact" aria-label="学习面板">
+<button data-pane="map">结构图</button><button data-pane="editor">代码</button><button data-pane="lesson">讲解与答题</button>
+</nav>
+<dialog id="record" aria-labelledby="recordTitle">
+<form method="dialog"><button class="x" aria-label="关闭学习记录">×</button></form>
+<h1 id="recordTitle">学习记录</h1>
+<p id="recordInfo"></p><p id="recordStatus" role="status"></p>
+<div class="row"><button id="backup" class="pri">导出记录</button><button id="restore">导入记录</button></div>
+<button id="webExport">导出代码</button>
+<input type="file" accept=".json,application/json" id="file" hidden>
+<p class="mu">网页版按课程参考写法核对，不执行 Python。推演和对话使用随机示例，学习记录与桌面版分开。</p>
+</dialog>
+<script src="learn.js"></script></body></html>
