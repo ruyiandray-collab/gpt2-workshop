@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="64" viewBox="0 0 344 64" role="img" aria-label="下载 Windows 本地版（.exe）">
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#1469dc"/>
+      <stop offset="1" stop-color="#124eb8"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="343" height="63" rx="16" fill="url(#blue)" stroke="#539cff"/>
+  <path d="M34 19v17m-7-7 7 7 7-7m-18 8v5a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-5" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="151" y="39" text-anchor="middle" font-family="Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="white">下载 Windows 本地版</text>
+  <path d="M265 19v26" stroke="#fff" opacity=".45"/>
+  <text x="303" y="38" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="white">.EXE</text>
+</svg>

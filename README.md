@@ -2,9 +2,11 @@
 
 <div align="center">
 
-### [下载 Windows 本地版](https://github.com/ruyiandray-collab/gpt2-workshop/releases/download/v1.3.0/GPT2-Workshop-Setup.exe)　 ·　 [打开在线课程 ↗](https://ruyiandray-collab.github.io/gpt2-workshop/)　 ·　 [下载离线网页版](https://github.com/ruyiandray-collab/gpt2-workshop/archive/refs/heads/main.zip)
+[![下载 Windows 本地版（.exe）](docs/download-windows.svg)](https://github.com/ruyiandray-collab/gpt2-workshop/releases/latest/download/GPT2-Workshop-Setup.exe)
 
 **强烈建议使用本地版，把自己写的代码在本地跑起来，亲眼看看运行结果。**
+
+[打开在线课程 ↗](https://ruyiandray-collab.github.io/gpt2-workshop/)　 ·　 [下载离线网页版](https://github.com/ruyiandray-collab/gpt2-workshop/archive/refs/heads/main.zip)
 
 [新手教程](#新手教程)　·　[学习路线](#4-32-步学习路线)　·　[保存进度](#5-保存进度和代码)
 
@@ -16,7 +18,7 @@
 
 ### 1. 打开课程
 
-- **Windows 推荐用本地版。** 点击「下载 Windows 本地版」，运行 `GPT2-Workshop-Setup.exe`（约 280 MiB）。安装后从桌面或开始菜单打开「手写 GPT-2」。不用另装 Python、PyTorch 或下载模型。安装包尚未签名，下载来源和 SHA-256 校验值见[发布说明](https://github.com/ruyiandray-collab/gpt2-workshop/releases/tag/v1.3.0)。
+- **Windows 推荐用本地版。** 点击[下载 Windows 本地版](https://github.com/ruyiandray-collab/gpt2-workshop/releases/latest/download/GPT2-Workshop-Setup.exe)，运行 `GPT2-Workshop-Setup.exe`（约 280 MiB）。安装后从桌面或开始菜单打开「手写 GPT-2」。不用另装 Python、PyTorch 或下载模型。安装包尚未签名，下载来源和 SHA-256 校验值见[发布说明](https://github.com/ruyiandray-collab/gpt2-workshop/releases/tag/v1.3.0)。
 - **Mac、Linux、平板和手机**　直接[打开在线课程](https://ruyiandray-collab.github.io/gpt2-workshop/)。网页版按参考写法核对代码，模型结果为模拟示例。手机上用顶部的「结构图」「代码」「讲解与答题」切换面板。想完整跟写，建议用带键盘的电脑。
 
 电脑上先读右侧讲解，在中间写代码，左侧结构图会随进度点亮。忘了下一步做什么，就看代码框下方的向导。
