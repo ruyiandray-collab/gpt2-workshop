@@ -632,7 +632,7 @@ header.glass>strong::after{margin-left:0}
 }
 header.glass>button:is(#storyb,#paper,#book,#export,#history,#about)::before{margin-right:5px}
 #structure::before{color:var(--ok)}
-@media(min-width:1024px) and (max-width:1340px),(max-width:920px){
+@media(min-width:1024px) and (max-width:1439px),(max-width:920px){
   header.glass>button:is(#storyb,#paper,#book,#export,#history,#about)::before{display:none}
 }
 @media(max-width:1200px){
@@ -672,10 +672,6 @@ header.glass>button:is(#storyb,#paper,#book,#export,#history,#about)::before{mar
   body>header.glass>button:not(#theme){padding-inline:7px;font-size:14px}
   #steps{gap:9px}
 }
-@media(min-width:1024px) and (max-width:1130px){
-  body>header.glass{gap:7px;padding-inline:14px}
-  body>header.glass>button:not(#theme){padding-inline:5px}
-}
 @media(max-width:650px){
   header.glass>strong::after{display:inline;font-size:11px}
 }
@@ -688,4 +684,63 @@ header.glass>button:is(#storyb,#paper,#book,#export,#history,#about)::before{mar
   header.glass>#theme{margin-right:0}
   header.glass:has(#freeb:not([hidden]))>button:not(#theme){font-size:12px;padding-inline:2px}
   header.glass #count{font-size:11px;margin-left:2px}
+}
+/* 直接下载最新 Windows 安装包，保留原来的学习页面。 */
+#downloadWindows{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;
+  padding:0 15px;min-height:40px;border-radius:13px;background:#2457c6;color:white;
+  font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;
+  box-shadow:inset 0 1px 0 #ffffff30,0 3px 8px #244fac25;
+  transition:background .15s,box-shadow .15s
+}
+#downloadWindows:hover{background:#1947ad;box-shadow:0 4px 10px #274dad36}
+#downloadWindows:focus-visible{outline:3px solid #2457c6;outline-offset:3px}
+#downloadWindows:active{background:#163d90}
+#aboutd a{color:#1947ad;text-underline-offset:3px}
+@media(max-width:1740px) and (min-width:1451px){
+  body>header.glass{gap:10px;padding-inline:18px}
+  body>header.glass>button:not(#theme){padding-inline:7px;font-size:15px}
+}
+@media(max-width:1300px){
+  #downloadWindows{min-height:36px;padding:0 11px;gap:6px}
+  #downloadWindows .downloadArrow{display:none}
+}
+@media(min-width:1024px) and (max-width:1740px){
+  header.glass #steps{gap:6px}
+  header.glass #steps .ch div{gap:2px}
+  header.glass:has(#freeb:not([hidden]))>button:is(#storyb,#paper,#book,#export,#about,#history)::before{display:none}
+}
+@media(min-width:1024px) and (max-width:1250px){
+  #downloadWindows .platform{display:none}
+  body>header.glass{gap:7px;padding-inline:14px}
+  body>header.glass>button:not(#theme){padding-inline:5px}
+  header.glass>strong::after{display:none}
+  header.glass #steps{gap:4px}
+  header.glass #steps .ch div{gap:1.5px}
+  header.glass:has(#freeb:not([hidden])) #export{display:none}
+  body:has(#freeb:not([hidden])) #webExport{display:block;margin-top:14px}
+}
+@media(max-width:1023px){
+  header.glass{justify-content:space-between}
+  header.glass #steps{order:1;flex:0 0 calc(100% - 62px);width:auto}
+  header.glass #pct{order:1;margin:0;font-size:15px}
+  header.glass>button:not(#theme){order:2}
+  header.glass>#theme{margin-left:auto;margin-right:4px}
+  #downloadWindows{font-size:13px;min-height:34px;border-radius:11px}
+}
+@media(max-width:495px){
+  header.glass>strong::after,#downloadWindows .local{display:none}
+  header.glass>#theme{margin-right:0}
+  #downloadWindows{gap:5px;padding:0 9px}
+}
+@media(max-width:380px){
+  header.glass>strong{gap:4px;font-size:15px}
+  header.glass>strong img{width:22px;height:22px}
+  #downloadWindows{font-size:12px;padding:0 6px}
+  #downloadWindows svg{display:none}
+}
+@media(max-width:344px){header.glass>strong img{display:none}}
+@media(forced-colors:active){
+  #downloadWindows{border:2px solid LinkText}
+  #downloadWindows:focus-visible{outline-color:Highlight}
 }
