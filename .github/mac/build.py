@@ -59,7 +59,7 @@ def build():
     fetch("electron.zip", "https://github.com/electron/electron/releases/download/v45.8.3/electron-v45.8.3-darwin-arm64.zip",
           "84f1ec67f762bcdefc201c230cbbf289259e9e095ff7327094f6a3c9776a9cb2")
     run("ditto", "-x", "-k", "electron.zip", "shell")
-    root = Path("image")
+    root = Path("image").resolve()
     root.mkdir()
     app = root / "手写 GPT-2.app"
     Path("shell/Electron.app").rename(app)
@@ -101,12 +101,20 @@ def build():
     print("Checking Mach-O files and applying ad hoc signatures")
     for f in (res/'python').rglob('*'):
         if f.is_symlink():
+            if not f.exists():
+                print('Remove dangling build link', f)
+                f.unlink()
+                continue
             if not f.resolve().is_relative_to((res/'python').resolve()):
                 raise ValueError(f)
         elif f.is_file() and (f.suffix in ('.so','.dylib') or f==py):
             run('codesign','--force','--sign','-','--timestamp=none',f)
+    for f in app.rglob('*'):
+        if f.is_symlink() and not f.exists():
+            raise OSError('Missing link target: ' + str(f))
+    run(py,'-I','-B','-c','import torch,regex;print(torch.__version__,torch.tensor([42]))')
     run('codesign','--force','--deep','--sign','-','--timestamp=none',app)
-    run('codesign','--verify','--deep','--strict',app)
+    run('codesign','--verify','--deep','--strict','--verbose=4',app)
     (root/'Applications').symlink_to('/Applications')
     run('hdiutil','create','-volname','GPT2 Workshop','-fs','HFS+','-format','UDZO','-srcfolder',root,'GPT2-Workshop-arm64.dmg')
 
