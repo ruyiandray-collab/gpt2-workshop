@@ -6,7 +6,7 @@ import {setTimeout as sleep} from 'node:timers/promises'
 import assert from 'node:assert/strict'
 const dir=path.resolve("test-profile")
 mkdirSync(dir,{recursive:true})
-const app=spawn(path.join(process.argv[2],'Contents/MacOS/Electron'),['--remote-debugging-port=9227','--remote-debugging-address=127.0.0.1'],{env:{...process.env,GPT2_DATA:dir,GPT2_PICK:dir},stdio:'inherit'})
+const app=spawn(path.join(process.argv[2],'Contents/MacOS/GPT2-Workshop'),['--remote-debugging-port=9227','--remote-debugging-address=127.0.0.1'],{env:{...process.env,GPT2_DATA:dir,GPT2_PICK:dir},stdio:'inherit'})
 let ws
 const timer=setTimeout(()=>{app.kill();process.exit(1)},135000)
 try {
@@ -56,6 +56,7 @@ try {
  await shot('start')
  await js("act.click(); document.getElementById('fill').click(); true")
  await until("!document.querySelector('#state').textContent.includes('启动')")
+ if(await js("document.querySelector('#state').innerText.includes('出错')"))throw Error("engine initialization failed")
  await js("__t.go();true")
  await until("__t.S.done.includes(0) && __t.stage==='quiz'")
  await shot('quiz')

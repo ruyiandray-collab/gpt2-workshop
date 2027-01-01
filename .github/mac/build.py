@@ -25,6 +25,7 @@ def patch(file, pairs):
 def adapt(res):
     src = res / "app"
     patch(src / "main.js", [
+        ('const packed = app.isPackaged;', 'const packed = true; // This entry point only runs inside the Mac bundle.'),
         ("'python', 'python.exe'", "'python', 'bin', 'python3.13'"),
         ("['-I', '-u'", "['-I', '-B', '-u'"),
         ("Menu.setApplicationMenu(null);", """Menu.setApplicationMenu(Menu.buildFromTemplate([
@@ -79,7 +80,8 @@ def build():
     run('node','--check',res/'app/ui/bundle.js')
     info = c / "Info.plist"
     meta = plistlib.loads(info.read_bytes())
-    meta.update(CFBundleIdentifier='io.github.ruyiandray-collab.gpt2workshop', CFBundleName='手写 GPT-2',
+    (c/'MacOS/Electron').rename(c/'MacOS/GPT2-Workshop')
+    meta.update(CFBundleExecutable='GPT2-Workshop', CFBundleIdentifier='io.github.ruyiandray-collab.gpt2workshop', CFBundleName='手写 GPT-2',
                 CFBundleDisplayName='手写 GPT-2', CFBundleShortVersionString='1.3.0', CFBundleVersion='1.3.0',
                 CFBundleIconFile='workshop.icns', LSMinimumSystemVersion='14.0')
     info.write_bytes(plistlib.dumps(meta))
