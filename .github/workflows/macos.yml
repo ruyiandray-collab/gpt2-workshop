@@ -1,7 +1,14 @@
 name: Build Mac desktop
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      verify_run:
+        description: 'Optional successful Mac build run ID to recheck without rebuilding'
+        type: string
+        required: false
 permissions:
   contents: read
+  actions: read
 jobs:
   mac:
     runs-on: macos-15
@@ -10,7 +17,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Reuse a verified main branch build
+        if: inputs.verify_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.verify_run }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" | jq -e '.path == ".github/workflows/macos.yml" and .head_branch == "main" and .event == "workflow_dispatch" and .conclusion == "success"'
+          gh run download "$RUN_ID" --name mac-apple-silicon --dir "$RUNNER_TEMP"
       - name: Prepare Apple silicon application
+        if: inputs.verify_run == ''
         run: |
           test "$(uname -m)" = arm64
           cd "$RUNNER_TEMP"
@@ -28,6 +45,7 @@ jobs:
           python3 -u "$GITHUB_WORKSPACE/.github/mac/test.py" "$APP/Contents/Resources"
           shasum -a 256 GPT2-Workshop-arm64.dmg
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: inputs.verify_run == ''
         with:
           name: mac-apple-silicon
           path: ${{ runner.temp }}/GPT2-Workshop-arm64.dmg
