@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="手写 GPT-2，32 步交互课程">
+ <defs>
+  <linearGradient id="base" x2="1" y2=".75"><stop stop-color="#142338"/><stop offset=".65" stop-color="#1a3255"/><stop offset="1" stop-color="#203958"/></linearGradient>
+  <linearGradient id="glow"><stop stop-color="#72f6cd"/><stop offset="1" stop-color="#84bdff"/></linearGradient>
+  <pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c8eaff" opacity=".18"/></pattern>
+ </defs>
+ <rect width="1200" height="330" rx="24" fill="url(#base)"/>
+ <rect x="553" width="636" height="330" rx="26" fill="url(#dot)"/>
+ <g font-family="-apple-system,Segoe UI,Microsoft YaHei,sans-serif">
+  <path d="m64 58 11 8-11 8m17 0h12" stroke="url(#glow)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/>
+  <text x="111" y="73" fill="#8debd5" font-size="18" font-weight="600" letter-spacing="3">GPT-2 WORKSHOP</text>
+  <text x="59" y="172" fill="#fff" font-weight="700" font-size="77">手写 GPT-2</text>
+  <text x="65" y="233" fill="#e3eefb" font-weight="500" font-size="28">用 32 步，从第一行代码写到文本生成</text>
+  <g fill="#a6bedc" font-size="18"><text x="66" y="282">代码练习　 /　 模型推演　 /　 双语论文精读</text></g>
+ </g>
+ <g transform="translate(708 0)">
+ <rect x="-34" y="41" width="68" height="37" fill="#314b68" rx="10"/>
+ <text x="0" y="66" text-anchor="middle" font-size="19" fill="#edf6ff" font-family="monospace">A</text>
+ </g>
+ <g transform="translate(796 0)">
+ <rect x="-34" y="41" width="68" height="37" fill="#314b68" rx="10"/>
+ <text x="0" y="66" text-anchor="middle" font-size="19" fill="#edf6ff" font-family="monospace">cat</text>
+ </g>
+ <g transform="translate(884 0)">
+ <rect x="-34" y="41" width="68" height="37" fill="#314b68" rx="10"/>
+ <text x="0" y="66" text-anchor="middle" font-size="19" fill="#edf6ff" font-family="monospace">saw</text>
+ </g>
+ <g transform="translate(972 0)">
+ <rect x="-34" y="41" width="68" height="37" fill="#314b68" rx="10"/>
+ <text x="0" y="66" text-anchor="middle" font-size="19" fill="#edf6ff" font-family="monospace">its</text>
+ </g>
+ <g transform="translate(1060 0)">
+ <rect x="-34" y="41" width="68" height="37" fill="#314b68" rx="10"/>
+ <text x="0" y="66" text-anchor="middle" font-size="19" fill="#edf6ff" font-family="monospace">tail</text>
+ </g>
+ <g fill="none"><path d="M708 94 C708 164 708 150 708 220" stroke="#a8cafc" opacity="0.36" stroke-width="1.5"/><path d="M796 94 C796 164 708 150 708 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M796 94 C796 164 796 150 796 220" stroke="#a8cafc" opacity="0.36" stroke-width="1.5"/><path d="M884 94 C884 164 708 150 708 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M884 94 C884 164 796 150 796 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M884 94 C884 164 884 150 884 220" stroke="#a8cafc" opacity="0.36" stroke-width="1.5"/><path d="M972 94 C972 164 708 150 708 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M972 94 C972 164 796 150 796 220" stroke="#71f0c7" opacity="1" stroke-width="4"/><path d="M972 94 C972 164 884 150 884 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M972 94 C972 164 972 150 972 220" stroke="#a8cafc" opacity="0.36" stroke-width="1.5"/><path d="M1060 94 C1060 164 708 150 708 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M1060 94 C1060 164 796 150 796 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M1060 94 C1060 164 884 150 884 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M1060 94 C1060 164 972 150 972 220" stroke="#a8cafc" opacity="0.27" stroke-width="1.5"/><path d="M1060 94 C1060 164 1060 150 1060 220" stroke="#a8cafc" opacity="0.36" stroke-width="1.5"/></g>
+ <circle cx="708" cy="94" r="5" fill="#b5d3ff"/><circle cx="708" cy="220" r="5" fill="#b5d3ff"/><circle cx="796" cy="94" r="5" fill="#b5d3ff"/><circle cx="796" cy="220" r="5" fill="#70f6ca"/><circle cx="884" cy="94" r="5" fill="#b5d3ff"/><circle cx="884" cy="220" r="5" fill="#b5d3ff"/><circle cx="972" cy="94" r="5" fill="#70f6ca"/><circle cx="972" cy="220" r="5" fill="#b5d3ff"/><circle cx="1060" cy="94" r="5" fill="#b5d3ff"/><circle cx="1060" cy="220" r="5" fill="#b5d3ff"/>
+ <g fill="url(#glow)"><g transform="translate(680 246)"><rect x="0" width="6" height="33" rx="2" opacity="0.3"/><rect x="8" width="6" height="33" rx="2" opacity="0.46"/><rect x="16" width="6" height="33" rx="2" opacity="0.26"/><rect x="24" width="6" height="33" rx="2" opacity="0.92"/><rect x="32" width="6" height="33" rx="2" opacity="0.73"/><rect x="40" width="6" height="33" rx="2" opacity="0.81"/><rect x="48" width="6" height="33" rx="2" opacity="0.62"/></g><g transform="translate(768 246)"><rect x="0" width="6" height="33" rx="2" opacity="0.26"/><rect x="8" width="6" height="33" rx="2" opacity="0.92"/><rect x="16" width="6" height="33" rx="2" opacity="0.73"/><rect x="24" width="6" height="33" rx="2" opacity="0.81"/><rect x="32" width="6" height="33" rx="2" opacity="0.62"/><rect x="40" width="6" height="33" rx="2" opacity="0.3"/><rect x="48" width="6" height="33" rx="2" opacity="0.46"/></g><g transform="translate(856 246)"><rect x="0" width="6" height="33" rx="2" opacity="0.73"/><rect x="8" width="6" height="33" rx="2" opacity="0.81"/><rect x="16" width="6" height="33" rx="2" opacity="0.62"/><rect x="24" width="6" height="33" rx="2" opacity="0.3"/><rect x="32" width="6" height="33" rx="2" opacity="0.46"/><rect x="40" width="6" height="33" rx="2" opacity="0.26"/><rect x="48" width="6" height="33" rx="2" opacity="0.92"/></g><g transform="translate(944 246)"><rect x="0" width="6" height="33" rx="2" opacity="0.62"/><rect x="8" width="6" height="33" rx="2" opacity="0.3"/><rect x="16" width="6" height="33" rx="2" opacity="0.46"/><rect x="24" width="6" height="33" rx="2" opacity="0.26"/><rect x="32" width="6" height="33" rx="2" opacity="0.92"/><rect x="40" width="6" height="33" rx="2" opacity="0.73"/><rect x="48" width="6" height="33" rx="2" opacity="0.81"/></g><g transform="translate(1032 246)"><rect x="0" width="6" height="33" rx="2" opacity="0.46"/><rect x="8" width="6" height="33" rx="2" opacity="0.26"/><rect x="16" width="6" height="33" rx="2" opacity="0.92"/><rect x="24" width="6" height="33" rx="2" opacity="0.73"/><rect x="32" width="6" height="33" rx="2" opacity="0.81"/><rect x="40" width="6" height="33" rx="2" opacity="0.62"/><rect x="48" width="6" height="33" rx="2" opacity="0.3"/></g></g>
+</svg>
